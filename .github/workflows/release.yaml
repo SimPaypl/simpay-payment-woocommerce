@@ -15,6 +15,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Shops would reinstall a package whose own version is lower than its tag on every update check.
+      - name: Check that the tag matches the plugin version
+        run: |
+          grep -qx " \* Version: ${GITHUB_REF_NAME#v}" simpay-woocommerce-payment.php
+          grep -qF "'WC_SIMPAY_VERSION', '${GITHUB_REF_NAME#v}'" simpay-woocommerce-payment.php
+
       - name: Setup PHP with composer v2
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
@@ -41,5 +47,7 @@ jobs:
           generateReleaseNotes: true
           allowUpdates: true
           replacesArtifacts: true
+          # Publish only after the upload, so the release webhook already carries the package.
+          immutableCreate: true
           artifacts: |
             simpay-woocommerce-payment.zip

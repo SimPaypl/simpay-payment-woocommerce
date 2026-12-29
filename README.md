@@ -50,7 +50,7 @@ Moduł został przygotowany dla sklepów rozliczanych w **PLN**. Jeśli waluta s
 - możliwość inicjowania zwrotów z poziomu panelu WooCommerce,
 - zgodność z klasycznym checkoutem WooCommerce,
 - przygotowana integracja z WooCommerce Blocks,
-- informacja w panelu administracyjnym o dostępności nowszej wersji modułu.
+- automatyczne aktualizacje modułu przez mechanizm WordPressa.
 
 ---
 
@@ -353,6 +353,8 @@ Moduł korzysta z pakietu `simpay/ecommerce` (dołączony w katalogu `vendor/`) 
 
 ### Aktualizacje modułu
 
-Moduł sprawdza dostępność nowszej wersji przez API SimPay i może wyświetlić odpowiednie powiadomienie w panelu administracyjnym.
+Od wersji 1.5.0 WordPress sam pobiera i instaluje nowe wersje modułu. Automatyczne aktualizacje włączają się przy pierwszym wejściu do panelu administracyjnego po instalacji. Możesz je wyłączyć w **Wtyczki → Zainstalowane wtyczki**, a nową wersję wgrać tam jednym kliknięciem.
+
+Sklepy z wersją 1.4.0 lub starszą muszą raz wgrać nowy plik ZIP ręcznie.
 
 ---
