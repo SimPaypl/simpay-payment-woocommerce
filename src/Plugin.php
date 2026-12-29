@@ -9,7 +9,7 @@ use SimPay\WooCommerce\OAuth\OAuthController;
 use SimPay\WooCommerce\Service\CommissionService;
 use SimPay\WooCommerce\Settings\SimPayGlobalSettings;
 use SimPay\WooCommerce\Blocks\SimPayBlocksSupport;
-use SimPay\WooCommerce\Update\PluginUpdateChecker;
+use SimPay\WooCommerce\Update\PluginUpdater;
 use SimPay\WooCommerce\Blik\BlikAjaxController;
 use Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType;
 use Automattic\WooCommerce\Blocks\Payments\PaymentMethodRegistry;
@@ -19,7 +19,7 @@ class Plugin
     public static function run(): void
     {
         add_action('init', [self::class, 'load_textdomain']);
-        add_action('admin_init', [self::class, 'register_update_checker']);
+        PluginUpdater::register();
 
         // WooCommerce missing -> do nothing
         if (!class_exists('WooCommerce')) {
@@ -58,11 +58,6 @@ class Plugin
             new SimPayGlobalSettings();
             OAuthController::register();
         }
-    }
-
-    public static function register_update_checker(): void
-    {
-        (new PluginUpdateChecker(WC_SIMPAY_VERSION))->register();
     }
 
     public static function register_gateways(array $methods): array

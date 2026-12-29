@@ -16,18 +16,6 @@ msgstr ""
 "X-Loco-Version: 2.8.1; wp-7.0; php-8.3.30\n"
 "X-Domain: simpay"
 
-#. 1: current version, 2: latest version, 3: download URL
-#: ../../../../modules-dev/simpay-wordpress/src/Update/PluginUpdateChecker.php:51
-#, php-format
-msgid ""
-"A new version of the SimPay for WooCommerce plugin is available. Current: "
-"<strong>%1$s</strong>, latest: <strong>%2$s</strong>. <a href=\"%3$s\" "
-"target=\"_blank\" rel=\"noopener noreferrer\">Download ZIP package</a>."
-msgstr ""
-"Dostępna jest nowa wersja wtyczki SimPay dla WooCommerce. Obecna: <strong>"
-"%1$s</strong>, najnowsza: <strong>%2$s</strong>. <a href=\"%3$s\" "
-"target=\"_blank\" rel=\"noopener noreferrer\">Pobierz paczkę ZIP</a>. "
-
 #. Description of the plugin
 msgid ""
 "Accept fast and secure online payments with SimPay – BLIK, online transfers "
@@ -577,3 +565,7 @@ msgstr "Wybrana usługa korzysta z IPN w wersji %s, a wtyczka obsługuje wyłąc
 #, php-format
 msgid "Could not connect to SimPay: %s"
 msgstr "Nie udało się połączyć z SimPay: %s"
+
+#: src/Update/PluginUpdater.php
+msgid "See the list of changes on GitHub"
+msgstr "Zobacz listę zmian na GitHubie"
